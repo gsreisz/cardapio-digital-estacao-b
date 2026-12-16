@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estação B - Cardápio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="imagens/banner_produtos.webp">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="site-loader" id="site-loader" role="status" aria-label="Carregando Estação B">
+  <div class="loader-content">
+    <div class="loader-logo">B</div>
+    <div class="loader-track"><span></span></div>
+    <p>Preparando seu pedido...</p>
+  </div>
+</div>
+
+
+<!-- HEADER -->
+<header>
+  <div class="logo">B</div>
+  <div class="search-bar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input type="text" placeholder="Buscar no cardápio...">
+  </div>
+  <button class="cart-btn" onclick="toggleCart()">
+    🛒
+    <span class="cart-count" id="cart-count">0</span>
+  </button>
+</header>
+
+<!-- BANNER -->
+<section class="banner" aria-label="Destaques da Estação B">
+  <div class="banner-slider" id="banner-slider">
+    <div class="banner-slide active">
+      <img src="imagens/banner_produtos.webp" alt="Estação B: funcionamento e opções do cardápio" class="banner-img" fetchpriority="high" decoding="async">
+    </div>
+    <div class="banner-slide">
+      <img src="imagens/banner_produtos_2.webp" alt="Os mais pedidos da Estação B" class="banner-img" loading="lazy" decoding="async">
+    </div>
+    <div class="banner-dots" aria-label="Selecionar banner">
+      <button class="active" type="button" aria-label="Mostrar banner 1" aria-pressed="true"></button>
+      <button type="button" aria-label="Mostrar banner 2" aria-pressed="false"></button>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<div class="categories">
+  <button class="cat-btn active" onclick="filterCat(this, 'hamburgueres')">🍔 Hambúrgueres</button>
+  <button class="cat-btn" onclick="filterCat(this, 'dogao')">🌭 Dogão & Estação</button>
+  <button class="cat-btn" onclick="filterCat(this, 'combos')">🍟 Combos</button>
+  <button class="cat-btn" onclick="filterCat(this, 'porcoes')">🍗 Porções</button>
+  <button class="cat-btn" onclick="filterCat(this, 'acai')">🍨 Açaí & Sorvetes</button>
+  <button class="cat-btn" onclick="filterCat(this, 'bebidas')">🥤 Bebidas</button>
+  <button class="cat-btn" onclick="filterCat(this, 'guloseimas')">🍬 Guloseimas</button>
+</div>
+
+<!-- MAIN -->
+<div class="main-layout">
+
+  <!-- MENU AREA -->
+  <div class="menu-area">
+
+    <!-- HAMBÚRGUERES -->
+    <div class="menu-section" id="sec-hamburgueres">
+      <div class="section-title"><span class="emoji">🍔</span> Hambúrgueres</div>
+      <div class="product-grid" id="grid-hamburgueres"></div>
+      <button class="ver-mais-btn" onclick="verMais('hamburgueres')">Ver mais</button>
+    </div>
+
+    <!-- DOGÃO -->
+    <div class="menu-section" id="sec-dogao">
+      <div class="section-title"><span class="emoji">🌭</span> Dogão & Estação 30cm</div>
+      <div class="product-grid" id="grid-dogao"></div>
+      <button class="ver-mais-btn">Ver mais</button>
+    </div>
+
+    <!-- COMBOS -->
+    <div class="menu-section" id="sec-combos">
+      <div class="section-title"><span class="emoji">🍟</span> Combos</div>
+      <div class="product-grid" id="grid-combos"></div>
+      <button class="ver-mais-btn">Ver mais</button>
+    </div>
+
+    <!-- PORÇÕES -->
+    <div class="menu-section" id="sec-porcoes">
+      <div class="section-title"><span class="emoji">🍗</span> Porções</div>
+      <div class="product-grid" id="grid-porcoes"></div>
+      <button class="ver-mais-btn">Ver mais</button>
+    </div>
+
+    <!-- AÇAÍ -->
+    <div class="menu-section" id="sec-acai">
+      <div class="section-title"><span class="emoji">🍨</span> Açaí & Sorvetes</div>
+      <div class="product-grid" id="grid-acai"></div>
+      <button class="ver-mais-btn">Ver mais</button>
+    </div>
+
+    <!-- BEBIDAS -->
+    <div class="menu-section" id="sec-bebidas">
+      <div class="section-title"><span class="emoji">🥤</span> Bebidas</div>
+      <div class="product-grid" id="grid-bebidas"></div>
+    </div>
+
+    <!-- GULOSEIMAS -->
+    <div class="menu-section" id="sec-guloseimas">
+      <div class="section-title"><span class="emoji">🍬</span> Guloseimas</div>
+      <div class="product-grid" id="grid-guloseimas"></div>
+    </div>
+
+  </div>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <div class="cart-title">
+        <span class="back">&#8592;</span> Carrinho
+      </div>
+      <button class="limpar-btn" onclick="clearCart()">Limpar</button>
+    </div>
+
+    <div id="cart-items-list">
+      <div style="padding:24px 16px; text-align:center; color:#aaa; font-size:0.85rem;">
+        Seu carrinho está vazio 🛒
+      </div>
+    </div>
+
+    <div class="sugestoes" id="sugestoes-section" style="display:none;">
+      <div class="sugestoes-title">Peça também</div>
+      <div class="sugestoes-list" id="sugestoes-list"></div>
+    </div>
+
+    <button class="add-mais-btn">+ Adicionar mais produtos</button>
+
+    <div class="cart-form">
+      <div class="form-title">Preencha com seus dados</div>
+      <div class="form-row">
+        <div class="form-group" style="flex:1">
+          <label>Nome</label>
+          <input type="text" placeholder="Seu nome">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="flex:2">
+          <label>Endereço</label>
+          <input type="text" placeholder="Rua, número">
+        </div>
+        <div class="form-group" style="flex:1">
+          <label>Complemento</label>
+          <input type="text" placeholder="Apto, bloco">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Número de Telefone</label>
+          <input type="text" placeholder="(00) 00000-0000">
+        </div>
+        <div class="form-group">
+          <label>Aniversário</label>
+          <input type="text" placeholder="DD/MM/AAAA">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="flex:1">
+          <label>Pagamento</label>
+          <div class="pagamento-options">
+            <button class="pag-btn active" onclick="selectPag(this)">💵 Pix</button>
+            <button class="pag-btn" onclick="selectPag(this)">💳 Cartão de Crédito</button>
+            <button class="pag-btn" onclick="selectPag(this)">💴 Dinheiro</button>
+          </div>
+        </div>
+        <div class="form-group" style="flex:1">
+          <label>Observações</label>
+          <textarea rows="3" placeholder="Alguma observação?"></textarea>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Tipo de Entrega</label>
+        <div class="entrega-options">
+          <button class="entrega-btn active" onclick="selectEntrega(this)">🛵 Delivery</button>
+          <button class="entrega-btn" onclick="selectEntrega(this)">🏠 Retirada</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-footer">
+      <div>
+        <div class="cart-total-label">Total do pedido</div>
+        <div class="cart-total-value" id="cart-total">R$ 0,00</div>
+        <div style="font-size:0.65rem;color:rgba(255,255,255,0.6);">(inclui R$ 6,00 de entrega)</div>
+      </div>
+      <button class="confirmar-btn" onclick="confirmarPedido()">Confirmar Pedido</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM BAR (mobile) -->
+<div class="bottom-bar" id="bottom-bar">
+  <div class="bottom-total">
+    <span>Total do pedido</span>
+    <strong id="bottom-total-val">R$ 0,00</strong>
+  </div>
+  <button class="bottom-bar-btn" onclick="confirmarPedido()">Ver Carrinho 🛒</button>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/script.js" defer></script>
+
+</body>
+</html>
